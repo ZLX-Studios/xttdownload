@@ -66,7 +66,7 @@ var MANIFEST = {
     title: 'Paper Clash', blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo bullshit.',
     versions: {
       'x1.5release': { label: 'x1.5 Release', devices: {
-        android: { url: 'https://xtt.one/downloads/paper-clash-x1.5release.apk', type: 'APK', size: '181 KB', action: 'DOWNLOAD APK' },
+        android: { url: 'https://xtt.one/downloads/one.paper-clash.xtt.apk', type: 'APK', size: '181 KB', action: 'DOWNLOAD APK' },
         web:     { url: 'https://xtt.one/games/paper-clash/', type: 'Web game', size: 'no install', action: 'PLAY IN BROWSER' },
         windows: { soon: true, type: 'EXE', action: 'COMING SOON' }
       }},
@@ -133,7 +133,7 @@ function parseDownloadQuery(search, hash) {
   function esc(s){return String(s).replace(/[<>&"']/g,'');}
   function noTarget(why){
     document.title='NO TARGET — XTTDOWNLOAD';
-    app.innerHTML='<p class="meta">direct:play · error</p><h1>NO TARGET.</h1>'+
+    app.innerHTML='<p class="meta">direct:play (from XTTPLAY) · error</p><h1>NO TARGET.</h1>'+
     '<p class="sub">'+why+' Shit happens. The link is wrong, the version does not exist, or somebody typed it at stupid o\'clock.</p>'+
     '<div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div>';
   }
@@ -147,14 +147,14 @@ function parseDownloadQuery(search, hash) {
   if(!dev)return noTarget('No '+esc(device)+' build of '+esc(game.title)+' '+esc(ver.label)+'.');
   document.title=game.title+' '+ver.label+' — XTTDOWNLOAD';
   if(dev.soon){
-    app.innerHTML='<p class="meta">direct:play · '+esc(q.name)+'</p><h1>'+esc(game.title).toUpperCase()+'</h1>'+
+    app.innerHTML='<p class="meta">direct:play (from XTTPLAY) · '+esc(q.name)+'</p><h1>'+esc(game.title).toUpperCase()+'</h1>'+
     '<p class="sub">'+esc(game.blurb)+'</p><div class="card"><span class="pill">'+esc(ver.label)+'</span>'+
     '<span class="pill">'+esc(device)+'</span><span class="pill">'+esc(dev.type)+'</span>'+
     '<h2>Coming soon.</h2><p class="sub">Calm the fuck down. This build does not exist yet — honest state, no fake button.</p>'+
     '<div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div></div>';
     return;
   }
-  app.innerHTML='<p class="meta">direct:play · '+esc(q.name)+'</p><h1>'+esc(game.title).toUpperCase()+'</h1>'+
+  app.innerHTML='<p class="meta">direct:play (from XTTPLAY) · '+esc(q.name)+'</p><h1>'+esc(game.title).toUpperCase()+'</h1>'+
   '<p class="sub">'+esc(game.blurb)+'</p><div class="card">'+
   '<span class="pill">'+esc(ver.label)+'</span><span class="pill">'+esc(device)+'</span>'+
   '<span class="pill">'+esc(dev.type)+'</span><span class="pill">'+esc(dev.size||'')+'</span>'+
