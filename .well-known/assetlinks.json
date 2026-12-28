@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "one.update.xtt",
+      "sha256_cert_fingerprints": [
+        "8D:BD:CA:BC:8C:C0:15:9B:64:AE:5D:62:4A:F2:07:91:A7:9D:E6:71:1D:1E:78:40:0C:6E:1B:8A:3A:99:DA:4C"
+      ]
+    }
+  }
+]

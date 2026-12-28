@@ -451,4 +451,44 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
   }catch(e){/* never let the offline screen break the actual page */}
 })();
 </script>
+<script id="xtt-launcher-link">
+/* Downloads happen in XTT Launcher. On Android: offer the launcher and
+   try to hand this exact download link to it once per session. The site
+   cannot detect whether the launcher is installed — if it is not, the
+   intent falls back and this page simply stays. With verified App
+   Links (assetlinks.json) the https link opens the launcher directly
+   and this page never loads at all. */
+(function(){
+  if(!/Android/i.test(navigator.userAgent))return;
+  var here=location.pathname+location.search;
+  var intentUrl='intent://download.xtt.one'+here+
+    '#Intent;scheme=https;package=one.update.xtt;'+
+    'S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+  function addButton(){
+    if(document.getElementById('xtt-launcher-btn'))return;
+    var host=document.getElementById('app')||document.getElementById('catalog');
+    if(!host)return;
+    var wrap=document.createElement('div');
+    wrap.className='row';wrap.style.marginTop='18px';
+    wrap.innerHTML='<a class="btn" id="xtt-launcher-btn" href="'+intentUrl+'">'+
+      '<span>OPEN IN XTT LAUNCHER</span></a>'+
+      '<p class="fine">Have XTT Launcher? Downloads install inside it. '+
+      'No launcher yet? This page still works.</p>';
+    host.appendChild(wrap);
+  }
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',addButton);
+  else addButton();
+  /* Auto-attempt once per session, only on a specific download link. */
+  try{
+    if(location.search.indexOf('name=')>-1 &&
+       !sessionStorage.getItem('xtt_launcher_tried')){
+      sessionStorage.setItem('xtt_launcher_tried','1');
+      setTimeout(function(){
+        if(!document.hidden)location.href=intentUrl;
+      },600);
+    }
+  }catch(e){}
+})();
+</script>
 </body></html>
