@@ -1,5 +1,5 @@
-/* FUCK YEAH, XTT. If you're reading the source, congrats, you nosy shit. */
-/* Service worker: so download.xtt.one still shows something pretty when the signal fucks off. */
+/* XTT. If you're reading the source, congrats, you curious soul. */
+/* Service worker: so download.xtt.one still shows something pretty when the signal wanders off. */
 /* Bump the version when you want every cache yeeted. */
 'use strict';
 
@@ -9,10 +9,10 @@ var PRECACHE = ['/', '/offline.html', '/public/', '/public/direct:play/', '/publ
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      /* cache.addAll is all-or-nothing and one 404 would fuck the whole install,
+      /* cache.addAll is all-or-nothing and one 404 would break the whole install,
          so precache each URL on its own and shrug off failures */
       return Promise.all(PRECACHE.map(function (url) {
-        return cache.add(url).catch(function () { /* shit happens */ });
+        return cache.add(url).catch(function () { /* things happen */ });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -32,7 +32,7 @@ self.addEventListener('fetch', function (event) {
   var req = event.request;
 
   /* only GET, only same-origin — cross-origin (Archive, PeerJS, CDNs)
-     is somebody else's problem and we don't touch that shit */
+     is somebody else's problem and we don't touch that stuff */
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (e) { return; }

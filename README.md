@@ -7,7 +7,7 @@ to `download.xtt.one` and bounce every other host there (localhost exempt for de
 
 ## URL scheme
 
-    download.xtt.one/public/direct:play/?name=paper-clash/x1.5release/device=android/instant.dl
+    download.xtt.one/public/direct:play/?name=paper-clash/x2.0/device=android/instant.dl
 
 - `/public/` — catalog of everything downloadable. Design matches XTTDOCS
   (black-and-white, slim `#191919` bar, sidebar dropdowns, light mode) with
@@ -27,7 +27,7 @@ to `download.xtt.one` and bounce every other host there (localhost exempt for de
   - `instant.dl` = auto-start the download after a 1s countdown (cancellable).
   - Omit it for a normal landing page with a big DOWNLOAD button.
 - Query, normal form also works:
-  `?name=paper-clash&version=x1.5release&device=android&instant=1`
+  `?name=paper-clash&version=x2.0&device=android&instant=1`
 - Modifiers anywhere in query/hash: `direct:stormy` (default theme),
   `direct:null` (plain white). Swear slug works site-wide as usual.
 - Unknown name/version/device → NO TARGET page. `soon: true` entries show an
@@ -36,7 +36,7 @@ to `download.xtt.one` and bounce every other host there (localhost exempt for de
 ## Adding a download
 
 Edit the `MANIFEST` object (same copy in `public/index.html` and all three
-`public/direct:*/index.html` route pages — keep them in sync, shithead.
+`public/direct:*/index.html` route pages — keep them in sync, please.
 Each entry needs `provenance: 'direct:play'|'direct:sunset'|'direct:docs'`):
 
 ```js

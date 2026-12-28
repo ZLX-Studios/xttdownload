@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<!-- FUCK YEAH, XTT. If you're reading the source, congrats, you nosy shit. -->
+<!-- XTT. If you're reading the source, congrats, you curious soul. -->
 <!-- XTTDOWNLOAD: the direct57 DOWNLOAD layer. Not under the direct name, on purpose. -->
-<!-- This code works. Don't ask how, it just fucking does. -->
-<!-- direct:stormy is default. direct:null is for boring bastards. -->
-<!-- Built at stupid o'clock. Shit happens. -->
+<!-- This code works. Don't ask how, it just does. -->
+<!-- direct:stormy is default. direct:null is for minimalists. -->
+<!-- Built late at night. Things happen. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>404 — XTTDOWNLOAD</title>
-<script>/* fuck compatibility — this page only lives on download.xtt.one */
+<script>/* compatibility is optional — this page only lives on download.xtt.one */
 (function(){var h=location.hostname;
 if(h!=='download.xtt.one'&&h!=='localhost'&&h!=='127.0.0.1'&&location.protocol!=='file:'){
 location.replace('https://download.xtt.one'+location.pathname+location.search+location.hash);}})();
@@ -57,14 +57,14 @@ body.null .pill{border-color:#000;color:#000}
 <div id="bar"><a class="logo" href="/public/">XTT<i>DOWNLOAD</i></a><span class="tag">DIRECT:PLAY</span></div>
 <main>
 <p class="meta">404</p><h1>NO TARGET.</h1>
-<p class="sub">Wrong fucking page. It does not exist, it never existed, stop looking at it like that.</p>
+<p class="sub">Wrong page. It does not exist, it never existed, stop looking at it like that.</p>
 <div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div>
 </main>
 <script>
-/* ===== THE MANIFEST — add downloads here, shithead. One entry per name/version/device. ===== */
+/* ===== THE MANIFEST — add downloads here, friend. One entry per name/version/device. ===== */
 var MANIFEST = {
   'paper-clash': {
-    title: 'Paper Clash', blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo bullshit.',
+    title: 'Paper Clash', blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo nonsense.',
     versions: {
       'x2.0': { label: 'x2.0', devices: {
         android: { url: 'https://xtt.one/downloads/paper-clash-x2.0.apk', type: 'APK', size: 'size TBC', action: 'DOWNLOAD APK' },
@@ -127,7 +127,7 @@ function parseDownloadQuery(search, hash) {
   return out;
 }
 
-/* fuck compatibility */</script>
+/* compatibility is optional */</script>
 <script id="xtt-swear-mode">
 (function(){
 var SLUG='i-like-the-word-fuck-and-i-like-swearing-bitch';
@@ -200,7 +200,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
     /* register the service worker, live domain only — not file://, not previews */
     if('serviceWorker' in navigator && location.protocol==='https:' &&
        (location.hostname==='download.xtt.one')){
-      navigator.serviceWorker.register('/sw.js').catch(function(){/* shit happens */});
+      navigator.serviceWorker.register('/sw.js').catch(function(){/* things happen */});
     }
     var overlay=null;
     function build(){
@@ -255,7 +255,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
         '<path d="M2.5 9a15 15 0 0 1 4.4-2.7"/><path d="M12 5.6c3.3.1 6.5 1.1 9.5 3"/>'+
         '<circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>'+
         '<h1>OFFLINE</h1>'+
-        '<p>Connection dropped. No bullshit either — <b>we\'ll be back the second your signal is.</b></p>'+
+        '<p>Connection dropped. No nonsense either — <b>we\'ll be back the second your signal is.</b></p>'+
         '<button type="button">RETRY</button>';
       overlay.querySelector('button').addEventListener('click',function(){
         var b=this;b.classList.add('filling');
@@ -268,7 +268,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
       return overlay;
     }
     function show(){build();requestAnimationFrame(function(){overlay.classList.add('show');});
-      console.log('%cOFFLINE. Connection dropped, shit happens.','color:#9b8cff;font-size:16px');}
+      console.log('%cOFFLINE. Connection dropped, things happen.','color:#9b8cff;font-size:16px');}
     function hide(){if(overlay)overlay.classList.remove('show');}
     function sync(){if(navigator.onLine){hide();}else{show();}}
     window.addEventListener('offline',show);
@@ -276,7 +276,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
     if(document.readyState==='loading'){
       document.addEventListener('DOMContentLoaded',sync);
     }else{sync();}
-  }catch(e){/* never let the offline screen break the actual fucking page */}
+  }catch(e){/* never let the offline screen break the actual page */}
 })();
 </script>
 </body></html>

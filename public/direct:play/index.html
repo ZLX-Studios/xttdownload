@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<!-- FUCK YEAH, XTT. If you're reading the source, congrats, you nosy shit. -->
+<!-- XTT. If you're reading the source, congrats, you curious soul. -->
 <!-- XTTDOWNLOAD: the direct57 DOWNLOAD layer. Not under the direct name, on purpose. -->
 <!-- direct:play = games from XTTPLAY. direct:sunset = XTT.ONE (Sunset). direct:docs = XTTDOCS PDFs. -->
-<!-- direct:stormy is default. direct:null is for boring bastards. -->
-<!-- Built at stupid o'clock. Shit happens. -->
+<!-- direct:stormy is default. direct:null is for minimalists. -->
+<!-- Built late at night. Things happen. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>Download — XTTDOWNLOAD</title>
-<script>/* fuck compatibility — this page only lives on download.xtt.one */
+<script>/* compatibility is optional — this page only lives on download.xtt.one */
 (function(){var h=location.hostname;
 if(h!=='download.xtt.one'&&h!=='localhost'&&h!=='127.0.0.1'&&location.protocol!=='file:'){
 location.replace('https://download.xtt.one'+location.pathname+location.search+location.hash);}})();
@@ -80,7 +80,7 @@ body.light code{background:#eee;border-color:#0003;color:#000}
 body.light .pill{border-color:#0008;color:#111}
 body.light .pill.prov{background:#000;color:#fff}
 body.light #count{color:#222}
-/* direct:null — plain white, unchanged, boring bastards */
+/* direct:null — plain white, unchanged, boring rascals */
 body.null{background:#fff!important;color:#000!important;background-image:none}
 body.null #bar,body.null #side{background:#fff}
 body.null #burger,body.null #sideClose,body.null .drop>button,body.null .drop .panel a{color:#000}
@@ -116,9 +116,9 @@ body.halfbaked .halfnote{display:block}
 <div class="drop"><button>XTT LINKS <span>▾</span></button><div class="panel">
 <a href="https://xtt.one/">XTT.ONE<small>Sunset — the website</small></a>
 <a href="https://xtt.one/play/">XTTPLAY<small>games, free forever</small></a>
-<a href="https://docs.xtt.one/index/">XTTDOCS<small>read the fucking manual</small></a>
-<a href="https://chat.xtt.one">XTTCHAT<small>chat, minus the corporate bullshit</small></a>
-<a href="/public/">XTTDOWNLOAD<small>you are here, shithead</small></a>
+<a href="https://docs.xtt.one/index/">XTTDOCS<small>read the manual</small></a>
+<a href="https://chat.xtt.one">XTTCHAT<small>chat, minus the corporate nonsense</small></a>
+<a href="/public/">XTTDOWNLOAD<small>you are here, friend</small></a>
 </div></div>
 <div class="switchrow"><span>Light mode<small>toggle it 5 times fast. dare you.</small></span>
 <button class="btn small" id="sideTheme"><span>◐</span></button></div>
@@ -128,12 +128,12 @@ body.halfbaked .halfnote{display:block}
 <div class="halfnote">⚠ half baked mode — sharp corners, no sidebar, unfinished on purpose.
 Complete the link (name + device) or toggle light mode 5× / add <code>?baked=full</code> to fix it.</div>
 <div id="app"><p class="meta">XTTDOWNLOAD</p><h1>LOADING…</h1><p class="sub">Please wait. Thank you.</p></div>
-<p class="fine">XTTDOWNLOAD · download.xtt.one · direct:play · Free forever. No paywall bullshit.<br>
+<p class="fine">XTTDOWNLOAD · download.xtt.one · direct:play · Free forever. No paywall nonsense.<br>
 Please check the file type before installing. Thank you.</p>
 </main>
 <div id="toast" role="status"></div>
 <script>
-/* ===== PROVENANCE — direct: tells the downloader where the download comes from, shithead =====
+/* ===== PROVENANCE — direct: tells the downloader where the download comes from, friend =====
    direct:play   = games, from XTTPLAY
    direct:sunset = from XTT.ONE (Sunset is the name of the XTT website)
    direct:docs   = from XTTDOCS (PDFs) */
@@ -146,7 +146,7 @@ var PROVENANCE = {
 var MANIFEST = {
   'paper-clash': {
     title: 'Paper Clash', provenance: 'direct:play',
-    blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo bullshit.',
+    blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo nonsense.',
     versions: {
       'x2.0': { label: 'x2.0', devices: {
         android: { url: 'https://xtt.one/downloads/one.paper-clash.xtt.apk', type: 'APK', size: '181 KB', action: 'DOWNLOAD APK' },
@@ -175,7 +175,7 @@ var MANIFEST = {
   },
   'xtt-docs-handbook': {
     title: 'XTT Docs Handbook', provenance: 'direct:docs',
-    blurb: 'The XTTDOCS handbook as a PDF. Read the fucking manual, offline.',
+    blurb: 'The XTTDOCS handbook as a PDF. Read the manual, offline.',
     versions: { 'latest': { label: 'Latest', devices: {
       pdf: { soon: true, type: 'PDF', action: 'COMING SOON' }
     }}}
@@ -223,7 +223,7 @@ function parseDownloadQuery(search, hash, pathname) {
   return out;
 }
 
-/* ===== shell: sidebar, dropdowns, light mode, half-baked. fuck compatibility ===== */
+/* ===== shell: sidebar, dropdowns, light mode, half-baked. compatibility is optional ===== */
 (function(){
   var q=parseDownloadQuery(location.search,location.hash,location.pathname);
   if(q.modifier==='direct:null')document.body.classList.add('null');
@@ -276,7 +276,7 @@ function parseDownloadQuery(search, hash, pathname) {
   function noTarget(why){
     document.title='NO TARGET — XTTDOWNLOAD';
     app.innerHTML=metaLine('error')+'<h1>NO TARGET.</h1>'+
-    '<p class="sub">'+why+' Shit happens. The link is wrong, the version does not exist, or somebody typed it at stupid o\'clock.</p>'+
+    '<p class="sub">'+why+' Things happen. The link is wrong, the version does not exist, or somebody typed it at stupid o\'clock.</p>'+
     '<div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div>';
   }
   if(!game)return noTarget('Unknown download: <code>'+esc(q.name||'(nothing — half baked link)')+'</code>.');
@@ -296,7 +296,7 @@ function parseDownloadQuery(search, hash, pathname) {
   if(dev.soon){
     app.innerHTML=metaLine(esc(q.name))+'<h1>'+esc(game.title).toUpperCase()+'</h1>'+
     '<p class="sub">'+esc(game.blurb)+'</p>'+provNote+'<div class="card">'+pills+
-    '<h2>Coming soon.</h2><p class="sub">Calm the fuck down. This build does not exist yet — honest state, no fake button.</p>'+
+    '<h2>Coming soon.</h2><p class="sub">Calm down. This build does not exist yet — honest state, no fake button.</p>'+
     '<div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div></div>';
     return;
   }
@@ -320,7 +320,7 @@ function parseDownloadQuery(search, hash, pathname) {
   }
 })();
 
-/* fuck compatibility */</script>
+/* compatibility is optional */</script>
 <script id="xtt-swear-mode">
 (function(){
 var SLUG='i-like-the-word-fuck-and-i-like-swearing-bitch';
@@ -393,7 +393,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
     /* register the service worker, live domain only — not file://, not previews */
     if('serviceWorker' in navigator && location.protocol==='https:' &&
        (location.hostname==='download.xtt.one')){
-      navigator.serviceWorker.register('/sw.js').catch(function(){/* shit happens */});
+      navigator.serviceWorker.register('/sw.js').catch(function(){/* things happen */});
     }
     var overlay=null;
     function build(){
@@ -448,7 +448,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
         '<path d="M2.5 9a15 15 0 0 1 4.4-2.7"/><path d="M12 5.6c3.3.1 6.5 1.1 9.5 3"/>'+
         '<circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>'+
         '<h1>OFFLINE</h1>'+
-        '<p>Connection dropped. No bullshit either — <b>we\'ll be back the second your signal is.</b></p>'+
+        '<p>Connection dropped. No nonsense either — <b>we\'ll be back the second your signal is.</b></p>'+
         '<button type="button">RETRY</button>';
       overlay.querySelector('button').addEventListener('click',function(){
         var b=this;b.classList.add('filling');
@@ -461,7 +461,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
       return overlay;
     }
     function show(){build();requestAnimationFrame(function(){overlay.classList.add('show');});
-      console.log('%cOFFLINE. Connection dropped, shit happens.','color:#9b8cff;font-size:16px');}
+      console.log('%cOFFLINE. Connection dropped, things happen.','color:#9b8cff;font-size:16px');}
     function hide(){if(overlay)overlay.classList.remove('show');}
     function sync(){if(navigator.onLine){hide();}else{show();}}
     window.addEventListener('offline',show);
@@ -469,7 +469,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
     if(document.readyState==='loading'){
       document.addEventListener('DOMContentLoaded',sync);
     }else{sync();}
-  }catch(e){/* never let the offline screen break the actual fucking page */}
+  }catch(e){/* never let the offline screen break the actual page */}
 })();
 </script>
 </body></html>

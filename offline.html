@@ -1,8 +1,8 @@
 <!doctype html>
-<!-- FUCK YEAH, XTT. If you're reading the source, congrats, you nosy shit. -->
-<!-- No homepage. Fuck lobbies. -->
-<!-- This code works. Don't ask how, it just fucking does. -->
-<!-- No signal? Shit happens. Built at stupid o'clock. -->
+<!-- XTT. If you're reading the source, congrats, you curious soul. -->
+<!-- No homepage. No lobbies. -->
+<!-- This code works. Don't ask how, it just does. -->
+<!-- No signal? Things happen. Built at stupid o'clock. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -76,7 +76,7 @@
 <div class="glow"></div><div class="vignette"></div>
 <div class="wordmark">XTT<i>.</i></div>
 <main>
-  <!-- wifi-off, because the wifi is, in fact, fucking off -->
+  <!-- wifi-off, because the wifi is, in fact, off -->
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M2 2l20 20"/>
     <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
@@ -87,14 +87,14 @@
     <circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/>
   </svg>
   <h1>OFFLINE</h1>
-  <p>No connection. No bullshit either — <b>just wait for signal.</b><br>
+  <p>No connection. No nonsense either — <b>just wait for signal.</b><br>
      This page reloads itself the second you're back.</p>
   <button id="retry" type="button">RETRY</button>
   <div class="status"><span class="dot" id="dot"></span><span id="statusText">WAITING FOR SIGNAL…</span></div>
 </main>
 <div class="fine">XTT.ONE — FREE FOREVER, SIGNAL PERMITTING</div>
 <script>
-/* fuck compatibility */
+/* compatibility is optional */
 (function(){
   var dot=document.getElementById('dot'),
       statusText=document.getElementById('statusText'),
@@ -108,7 +108,7 @@
   }
   function check(){
     if(navigator.onLine){
-      /* navigator.onLine lies sometimes, the lying bastard — confirm with a real ping */
+      /* navigator.onLine lies sometimes, the liar — confirm with a real ping */
       fetch('/',{method:'HEAD',cache:'no-store'}).then(function(){backOnline();}).catch(function(){});
     }
   }
@@ -119,15 +119,15 @@
     statusText.textContent='CHECKING…';
     setTimeout(function(){
       if(navigator.onLine){backOnline();}
-      else{btn.classList.remove('filling');statusText.textContent='STILL NO SIGNAL. SHIT HAPPENS.';}
+      else{btn.classList.remove('filling');statusText.textContent='STILL NO SIGNAL. STUFF HAPPENS.';}
     },480);
   });
   check();
-  console.log('%cOFFLINE. No signal, no bullshit.','color:#9b8cff;font-size:16px');
+  console.log('%cOFFLINE. No signal, no nonsense.','color:#9b8cff;font-size:16px');
 })();
 </script>
 
-<!-- xtt-offline: stylized OFFLINE overlay + service worker. Signal fucked off? We got you. -->
+<!-- xtt-offline: stylized OFFLINE overlay + service worker. Signal gone? We got you. -->
 <script id="xtt-offline">
 (function(){
   if(window.__xttOffline)return;window.__xttOffline=true;
@@ -135,7 +135,7 @@
     /* register the service worker, live domain only — not file://, not previews */
     if('serviceWorker' in navigator && location.protocol==='https:' &&
        (location.hostname==='download.xtt.one')){
-      navigator.serviceWorker.register('/sw.js').catch(function(){/* shit happens */});
+      navigator.serviceWorker.register('/sw.js').catch(function(){/* things happen */});
     }
     var overlay=null;
     function build(){
@@ -190,7 +190,7 @@
         '<path d="M2.5 9a15 15 0 0 1 4.4-2.7"/><path d="M12 5.6c3.3.1 6.5 1.1 9.5 3"/>'+
         '<circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>'+
         '<h1>OFFLINE</h1>'+
-        '<p>Connection dropped. No bullshit either — <b>we\'ll be back the second your signal is.</b></p>'+
+        '<p>Connection dropped. No nonsense either — <b>we\'ll be back the second your signal is.</b></p>'+
         '<button type="button">RETRY</button>';
       overlay.querySelector('button').addEventListener('click',function(){
         var b=this;b.classList.add('filling');
@@ -203,7 +203,7 @@
       return overlay;
     }
     function show(){build();requestAnimationFrame(function(){overlay.classList.add('show');});
-      console.log('%cOFFLINE. Connection dropped, shit happens.','color:#9b8cff;font-size:16px');}
+      console.log('%cOFFLINE. Connection dropped, things happen.','color:#9b8cff;font-size:16px');}
     function hide(){if(overlay)overlay.classList.remove('show');}
     function sync(){if(navigator.onLine){hide();}else{show();}}
     window.addEventListener('offline',show);
@@ -211,7 +211,7 @@
     if(document.readyState==='loading'){
       document.addEventListener('DOMContentLoaded',sync);
     }else{sync();}
-  }catch(e){/* never let the offline screen break the actual fucking page */}
+  }catch(e){/* never let the offline screen break the actual page */}
 })();
 </script>
 </body>
