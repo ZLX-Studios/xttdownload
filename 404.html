@@ -66,8 +66,8 @@ var MANIFEST = {
   'paper-clash': {
     title: 'Paper Clash', blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo bullshit.',
     versions: {
-      'x1.5release': { label: 'x1.5 Release', devices: {
-        android: { url: 'https://xtt.one/downloads/paper-clash-x1.5release.apk', type: 'APK', size: 'size TBC', action: 'DOWNLOAD APK' },
+      'x2.0': { label: 'x2.0', devices: {
+        android: { url: 'https://xtt.one/downloads/paper-clash-x2.0.apk', type: 'APK', size: 'size TBC', action: 'DOWNLOAD APK' },
         web:     { url: 'https://xtt.one/games/paper-clash/', type: 'Web game', size: 'no install', action: 'PLAY IN BROWSER' },
         windows: { soon: true, type: 'EXE', action: 'COMING SOON' }
       }},
@@ -91,8 +91,8 @@ var MANIFEST = {
   }
 };
 
-/* ===== URL PARSER — Milán's scheme: ?name=paper-clash/x1.5release/device=android/instant.dl =====
-   Also accepts normal params: ?name=paper-clash&version=x1.5release&device=android&instant=1
+/* ===== URL PARSER — Milán's scheme: ?name=paper-clash/x2.0/device=android/instant.dl =====
+   Also accepts normal params: ?name=paper-clash&version=x2.0&device=android&instant=1
    And modifiers anywhere: direct:stormy (default) / direct:null (plain) */
 function parseDownloadQuery(search, hash) {
   var raw = '';
@@ -113,7 +113,7 @@ function parseDownloadQuery(search, hash) {
   if (params.instant !== undefined) out.instant = true;
   var nameVal = params.name || '';
   if (nameVal) {
-    /* slash form: paper-clash/x1.5release/device=android/instant.dl */
+    /* slash form: paper-clash/x2.0/device=android/instant.dl */
     var parts = nameVal.split('/').filter(Boolean);
     if (parts.length) out.name = parts[0].toLowerCase();
     parts.slice(1).forEach(function (p) {
