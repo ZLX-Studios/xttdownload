@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<!-- FUCK YEAH, XTT. If you're reading the source, congrats, you nosy shit. -->
+<!-- XTTDOWNLOAD: the direct57 DOWNLOAD layer. Not under the direct name, on purpose. -->
+<!-- This code works. Don't ask how, it just fucking does. -->
+<!-- direct:stormy is default. direct:null is for boring bastards. -->
+<!-- Built at stupid o'clock. Shit happens. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Download — XTTDOWNLOAD</title>
+<script>/* fuck compatibility — this page only lives on download.xtt.one */
+(function(){var h=location.hostname;
+if(h!=='download.xtt.one'&&h!=='localhost'&&h!=='127.0.0.1'&&location.protocol!=='file:'){
+location.replace('https://download.xtt.one'+location.pathname+location.search+location.hash);}})();
+</script>
+<style>
+*{box-sizing:border-box}html{color-scheme:only light}
+body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+background-image:radial-gradient(900px 500px at 50% -10%,#9b8cff33,transparent 60%),radial-gradient(700px 400px at 90% 110%,#9b8cff22,transparent 60%)}
+a{color:#c9bfff}
+#bar{position:fixed;inset:0 0 auto 0;height:52px;background:#191919;display:flex;align-items:center;gap:14px;padding:0 16px;z-index:7;border-bottom:1px solid #9b8cff55}
+#bar .logo{font-weight:900;font-style:italic;letter-spacing:.02em;color:#fff;text-decoration:none;font-size:19px}
+#bar .logo i{color:#9b8cff;font-style:italic}
+#bar .tag{color:#c9bfff;font-size:11px;letter-spacing:.28em}
+main{max-width:880px;margin:0 auto;padding:104px 20px 70px}
+h1{font-size:clamp(42px,9vw,84px);font-weight:900;font-style:italic;letter-spacing:-.03em;margin:.1em 0;line-height:.95;
+background:linear-gradient(100deg,#fff 30%,#9b8cff 50%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.2s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.sub{color:#d8d2ff;font-size:17px;line-height:1.55;max-width:640px}
+.card{background:#111;border:1px solid #9b8cff44;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 18px 50px #000c}
+.card h2{margin:.1em 0 .3em;font-size:28px;font-style:italic}
+.meta{color:#bdb2ff;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-block;position:relative;overflow:hidden;background:#191919;color:#fff;border:2px solid #9b8cff;border-radius:999px;
+padding:16px 34px;font-size:18px;font-weight:900;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn::before{content:'';position:absolute;inset:0;background:#9b8cff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1);z-index:0}
+.btn:hover::before,.btn.fill::before{transform:scaleX(1)}
+.btn span{position:relative;z-index:1}
+.btn.small{padding:10px 20px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+code{background:#1d1830;border:1px solid #9b8cff55;border-radius:8px;padding:2px 8px;color:#e6e0ff;word-break:break-all}
+.fine{color:#8f87b8;font-size:12px;margin-top:44px;line-height:1.6}
+.pill{display:inline-block;border:1px solid #9b8cff88;border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.12em;color:#d8d2ff;margin-right:8px}
+#count{font-size:15px;color:#d8d2ff;min-height:22px}
+body.null{background:#fff;color:#000;background-image:none}
+body.null #bar{background:#fff;border-bottom:1px solid #000}
+body.null #bar .logo,body.null a{color:#000}
+body.null h1{background:none;color:#000;animation:none}
+body.null .sub,body.null .meta,body.null .fine,body.null #count{color:#333}
+body.null .card{background:#fff;border-color:#000;box-shadow:none}
+body.null .btn{background:#fff;color:#000;border-color:#000}
+body.null .btn::before{background:#000}
+body.null .btn:hover,body.null .btn.fill{color:#fff}
+body.null code{background:#eee;border-color:#999;color:#000}
+body.null .pill{border-color:#000;color:#000}
+</style></head><body>
+<div id="bar"><a class="logo" href="/public/">XTT<i>DOWNLOAD</i></a><span class="tag">DIRECT:PLAY</span></div>
+<main>
+<div id="app"><p class="meta">direct:play</p><h1>LOADING…</h1><p class="sub">Please wait. Thank you.</p></div>
+<p class="fine">XTTDOWNLOAD · download.xtt.one · Free forever. No paywall bullshit.</p>
+</main>
+<script>
+/* ===== THE MANIFEST — add downloads here, shithead. One entry per name/version/device. ===== */
+var MANIFEST = {
+  'paper-clash': {
+    title: 'Paper Clash', blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo bullshit.',
+    versions: {
+      'x1.5release': { label: 'x1.5 Release', devices: {
+        android: { url: 'https://xtt.one/downloads/paper-clash-x1.5release.apk', type: 'APK', size: 'size TBC', action: 'DOWNLOAD APK' },
+        web:     { url: 'https://xtt.one/games/paper-clash/', type: 'Web game', size: 'no install', action: 'PLAY IN BROWSER' },
+        windows: { soon: true, type: 'EXE', action: 'COMING SOON' }
+      }},
+      'x1beta-dev': { label: 'x1 Beta (dev archive)', devices: {
+        web: { url: 'https://xtt.one/play/paper-clash/version/x1beta-dev/', type: 'Web game', size: 'archived build', action: 'PLAY ARCHIVE' }
+      }}
+    }
+  },
+  'scheduled-scrolling': {
+    title: 'Scheduled Scrolling', blurb: 'The original. Tap the cozy, dodge the alarms, respect the schedule.',
+    versions: { 'latest': { label: 'Latest', devices: {
+      web: { url: 'https://xtt.one/games/scheduled-scrolling/', type: 'Web game', size: 'no install', action: 'PLAY IN BROWSER' }
+    }}}
+  },
+  'xtt-app': {
+    title: 'XTT App', blurb: 'The whole of xtt.one in your pocket / on your desktop. For development purposes.',
+    versions: { 'v1': { label: 'v1', devices: {
+      android: { url: 'https://xtt.one/downloads/XTT.apk', type: 'APK', size: '504 KB', action: 'DOWNLOAD APK' },
+      windows: { url: 'https://xtt.one/downloads/XTT.exe', type: 'EXE', size: '6.0 MB', action: 'DOWNLOAD EXE' }
+    }}}
+  }
+};
+
+/* ===== URL PARSER — Milán's scheme: ?name=paper-clash/x1.5release/device=android/instant.dl =====
+   Also accepts normal params: ?name=paper-clash&version=x1.5release&device=android&instant=1
+   And modifiers anywhere: direct:stormy (default) / direct:null (plain) */
+function parseDownloadQuery(search, hash) {
+  var raw = '';
+  try { raw = decodeURIComponent(String(search || '').replace(/^\?/, '')); } catch (e) { raw = String(search || '').replace(/^\?/, ''); }
+  var out = { name: null, version: null, device: null, instant: false, modifier: 'direct:stormy' };
+  var hay = raw + ' ' + String(hash || '');
+  if (/direct:null/.test(hay)) out.modifier = 'direct:null';
+  else if (/direct:stormy/.test(hay)) out.modifier = 'direct:stormy';
+  if (/(^|[\/?&])instant(\.dl)?(=1|=true)?($|[\/?&])/.test('/' + raw)) out.instant = true;
+  var params = {};
+  raw.split('&').forEach(function (pair) {
+    if (!pair) return;
+    var i = pair.indexOf('=');
+    if (i > 0) params[pair.slice(0, i).toLowerCase()] = pair.slice(i + 1);
+  });
+  if (params.version) out.version = params.version;
+  if (params.device && params.device.indexOf('/') < 0) out.device = params.device.toLowerCase();
+  if (params.instant !== undefined) out.instant = true;
+  var nameVal = params.name || '';
+  if (nameVal) {
+    /* slash form: paper-clash/x1.5release/device=android/instant.dl */
+    var parts = nameVal.split('/').filter(Boolean);
+    if (parts.length) out.name = parts[0].toLowerCase();
+    parts.slice(1).forEach(function (p) {
+      var m = p.match(/^device=(.+)$/i);
+      if (m) { out.device = m[1].toLowerCase(); return; }
+      if (/^instant(\.dl)?$/i.test(p)) { out.instant = true; return; }
+      if (/^direct:(stormy|null)$/i.test(p)) { out.modifier = p.toLowerCase(); return; }
+      if (!out.version) out.version = p;
+    });
+  }
+  return out;
+}
+
+(function(){
+  var q=parseDownloadQuery(location.search,location.hash);
+  if(q.modifier==='direct:null')document.body.classList.add('null');
+  var app=document.getElementById('app');
+  function esc(s){return String(s).replace(/[<>&"']/g,'');}
+  function noTarget(why){
+    document.title='NO TARGET — XTTDOWNLOAD';
+    app.innerHTML='<p class="meta">direct:play · error</p><h1>NO TARGET.</h1>'+
+    '<p class="sub">'+why+' Shit happens. The link is wrong, the version does not exist, or somebody typed it at stupid o\'clock.</p>'+
+    '<div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div>';
+  }
+  var game=q.name&&MANIFEST[q.name];
+  if(!game)return noTarget('Unknown download: <code>'+esc(q.name||'(nothing)')+'</code>.');
+  var version=q.version||Object.keys(game.versions)[0];
+  var ver=game.versions[version];
+  if(!ver)return noTarget('Unknown version <code>'+esc(version)+'</code> of '+esc(game.title)+'.');
+  var device=q.device||'web';
+  var dev=ver.devices[device];
+  if(!dev)return noTarget('No '+esc(device)+' build of '+esc(game.title)+' '+esc(ver.label)+'.');
+  document.title=game.title+' '+ver.label+' — XTTDOWNLOAD';
+  if(dev.soon){
+    app.innerHTML='<p class="meta">direct:play · '+esc(q.name)+'</p><h1>'+esc(game.title).toUpperCase()+'</h1>'+
+    '<p class="sub">'+esc(game.blurb)+'</p><div class="card"><span class="pill">'+esc(ver.label)+'</span>'+
+    '<span class="pill">'+esc(device)+'</span><span class="pill">'+esc(dev.type)+'</span>'+
+    '<h2>Coming soon.</h2><p class="sub">Calm the fuck down. This build does not exist yet — honest state, no fake button.</p>'+
+    '<div class="row"><a class="btn" href="/public/"><span>BACK TO DOWNLOADS</span></a></div></div>';
+    return;
+  }
+  app.innerHTML='<p class="meta">direct:play · '+esc(q.name)+'</p><h1>'+esc(game.title).toUpperCase()+'</h1>'+
+  '<p class="sub">'+esc(game.blurb)+'</p><div class="card">'+
+  '<span class="pill">'+esc(ver.label)+'</span><span class="pill">'+esc(device)+'</span>'+
+  '<span class="pill">'+esc(dev.type)+'</span><span class="pill">'+esc(dev.size||'')+'</span>'+
+  '<div class="row"><a class="btn" id="dl" href="'+dev.url+'"><span>'+esc(dev.action)+'</span></a>'+
+  '<a class="btn small" href="/public/"><span>ALL DOWNLOADS</span></a></div>'+
+  '<p id="count"></p>'+
+  '<p class="fine">Source: <code>'+esc(dev.url)+'</code><br>Please allow installs from your browser if Android asks. Thank you.</p></div>';
+  var btn=document.getElementById('dl'),count=document.getElementById('count');
+  btn.addEventListener('click',function(){btn.classList.add('fill');});
+  if(q.instant){
+    var left=1,cancelled=false;
+    count.innerHTML='Instant download starting in <b>'+left+'</b>… <a href="#" id="cancel">cancel</a>';
+    document.getElementById('cancel').addEventListener('click',function(e){e.preventDefault();cancelled=true;count.textContent='Cancelled. Smash the button when ready.';});
+    setTimeout(function(){
+      if(cancelled)return;
+      count.textContent='Starting download…';
+      btn.classList.add('fill');
+      setTimeout(function(){location.href=dev.url;},450);
+    },1000);
+  }
+})();
+
+/* fuck compatibility */</script>
+<script id="xtt-swear-mode">
+(function(){
+var SLUG='i-like-the-word-fuck-and-i-like-swearing-bitch';
+if(location.href.indexOf(SLUG)===-1)return;
+var map=[
+[/\bWelcome\b/g,'Welcome, fucker'],[/\bwelcome\b/g,'welcome, fucker'],
+[/\bPlease\b/g,'Fucking please'],[/\bplease\b/g,'fucking please'],
+[/\bThank you\b/g,'Thanks, shithead'],[/\bthank you\b/g,'thanks, shithead'],
+[/\bThanks\b/g,'Thanks, bitch'],[/\bthanks\b/g,'thanks, bitch'],
+[/\bSorry\b/g,'Sorry, dumbass'],[/\bsorry\b/g,'sorry, dumbass'],
+[/\bHello\b/g,'Yo, bitch'],[/\bhello\b/g,'yo, bitch'],
+[/\bGoodbye\b/g,'Fuck off then'],[/\bgoodbye\b/g,'fuck off then'],
+[/\bHome\b/g,'Fucking home'],[/\bhome\b/g,'fucking home'],
+[/\bBack\b/g,'Back, bitch'],[/\bback\b/g,'back, bitch'],
+[/\bEnter\b/g,'Enter, fucker'],[/\benter\b/g,'enter, fucker'],
+[/\bClick\b/g,'Smash'],[/\bclick\b/g,'smash'],
+[/\bSearch\b/g,'Search this shit'],[/\bsearch\b/g,'search this shit'],
+[/\bPlay\b/g,'Play, bitch'],[/\bplay\b/g,'play, bitch'],
+[/\bFree\b/g,'Free as fuck'],[/\bfree\b/g,'free as fuck'],
+[/\bComing soon\b/g,'Coming fucking soon'],[/\bcoming soon\b/g,'coming fucking soon'],
+[/\bSettings\b/g,'Shit settings'],[/\bsettings\b/g,'shit settings'],
+[/\bMenu\b/g,'Fucking menu'],[/\bmenu\b/g,'fucking menu'],
+[/\bArticle\b/g,'Fucking article'],[/\barticle\b/g,'fucking article'],
+[/\bArticles\b/g,'Fucking articles'],[/\barticles\b/g,'fucking articles'],
+[/\bDocumentation\b/g,'Fucking documentation'],[/\bdocumentation\b/g,'fucking documentation'],
+[/\bGuide\b/g,'Shit guide'],[/\bguide\b/g,'shit guide'],
+[/\bLearn\b/g,'Learn, dumbass'],[/\blearn\b/g,'learn, dumbass'],
+[/\bGet started\b/g,'Get fucking started'],[/\bget started\b/g,'get fucking started'],
+[/\bSubmit\b/g,'Submit this shit'],[/\bsubmit\b/g,'submit this shit'],
+[/\bDownload\b/g,'Download, bitch'],[/\bdownload\b/g,'download, bitch'],
+[/\bShare\b/g,'Share, shithead'],[/\bshare\b/g,'share, shithead'],
+[/\bCopy\b/g,'Copy this shit'],[/\bcopy\b/g,'copy this shit'],
+[/\bError\b/g,'Fucking error'],[/\berror\b/g,'fucking error'],
+[/\bdoes not exist\b/g,'does not fucking exist'],
+[/\bnot found\b/g,'not fucking found'],
+[/\bLoading\b/g,'Loading this shit'],[/\bloading\b/g,'loading this shit'],
+[/\bOfficial\b/g,'Official as fuck'],[/\bofficial\b/g,'official as fuck']
+];
+function swear(root){
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentNode; if(!p)return NodeFilter.FILTER_REJECT;
+  var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA')return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;}});
+ var nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(function(n){var v=n.nodeValue,o=v;map.forEach(function(m){v=v.replace(m[0],m[1]);});if(v!==o)n.nodeValue=v;});
+ document.title=document.title+' — fuck yeah';
+}
+function poisonLinks(root){
+ root.querySelectorAll('a[href]').forEach(function(a){
+  var h=a.getAttribute('href'); if(!h||h.indexOf(SLUG)!==-1)return;
+  if(/^(mailto:|tel:|javascript:|#)/.test(h))return;
+  try{var u=new URL(h,location.href);
+   if(!/(^|\.)xtt\.one$/.test(u.hostname))return;
+   u.hash='/'+SLUG;
+   a.setAttribute('href',u.toString());
+  }catch(e){}
+ });
+}
+function run(){swear(document.body);poisonLinks(document.body);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){swear(n);poisonLinks(n);}});});}).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px');
+})();
+</script>
+<script id="xtt-offline">
+(function(){
+  if(window.__xttOffline)return;window.__xttOffline=true;
+  try{
+    /* register the service worker, live domain only — not file://, not previews */
+    if('serviceWorker' in navigator && location.protocol==='https:' &&
+       (location.hostname==='download.xtt.one')){
+      navigator.serviceWorker.register('/sw.js').catch(function(){/* shit happens */});
+    }
+    var overlay=null;
+    function build(){
+      if(overlay)return overlay;
+      var style=document.createElement('style');
+      style.id='xtt-offline-style';
+      style.textContent=
+        '#xtt-offline-overlay{position:fixed;inset:0;z-index:2147483647;background:#000;'+
+        'background-image:radial-gradient(60vmax 60vmax at 50% 115%,rgba(155,140,255,.34),transparent 60%),'+
+        'radial-gradient(40vmax 40vmax at 85% -10%,rgba(155,140,255,.16),transparent 60%);'+
+        'color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;'+
+        'text-align:center;padding:24px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;'+
+        'opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}'+
+        '#xtt-offline-overlay.show{opacity:1;visibility:visible}'+
+        '#xtt-offline-overlay .xo-mark{position:absolute;top:18px;left:20px;font-weight:900;'+
+        'font-style:italic;letter-spacing:.14em;font-size:18px}'+
+        '#xtt-offline-overlay .xo-mark i{color:#9b8cff}'+
+        '#xtt-offline-overlay .xo-icon{width:84px;height:84px;color:#9b8cff;'+
+        'filter:drop-shadow(0 0 22px rgba(155,140,255,.65));animation:xoPulse 2.2s ease-in-out infinite}'+
+        '#xtt-offline-overlay h1{margin:.08em 0 .12em;font-size:clamp(52px,14vw,116px);line-height:.95;'+
+        'font-weight:900;font-style:italic;letter-spacing:-.03em;'+
+        'background:linear-gradient(100deg,#fff 20%,#fff 38%,#9b8cff 50%,#fff 62%,#fff 80%);'+
+        'background-size:220% 100%;-webkit-background-clip:text;background-clip:text;'+
+        '-webkit-text-fill-color:transparent;color:transparent;animation:xoShine 3.2s ease-in-out infinite;'+
+        'filter:drop-shadow(0 0 26px rgba(155,140,255,.35))}'+
+        '#xtt-offline-overlay p{margin:0 auto 28px;max-width:44ch;color:rgba(255,255,255,.78);'+
+        'font-size:clamp(15px,4.2vw,19px);line-height:1.5}'+
+        '#xtt-offline-overlay p b{color:#c9bfff}'+
+        '#xtt-offline-overlay button{position:relative;overflow:hidden;cursor:pointer;font:inherit;'+
+        'font-weight:800;letter-spacing:.12em;font-size:14px;color:#fff;background:transparent;'+
+        'border:2px solid #9b8cff;border-radius:999px;padding:14px 40px;'+
+        'transition:color .25s,box-shadow .25s}'+
+        '#xtt-offline-overlay button::before{content:"";position:absolute;inset:0;background:#9b8cff;'+
+        'transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.65,0,.25,1);z-index:-1}'+
+        '#xtt-offline-overlay button:hover,#xtt-offline-overlay button.filling{color:#0b0618;'+
+        'box-shadow:0 0 34px rgba(155,140,255,.55)}'+
+        '#xtt-offline-overlay button:hover::before,#xtt-offline-overlay button.filling::before{transform:scaleX(1)}'+
+        '@keyframes xoPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}'+
+        '@keyframes xoShine{0%{background-position:110% 0}55%,100%{background-position:-60% 0}}'+
+        '@media (prefers-reduced-motion:reduce){#xtt-offline-overlay .xo-icon,#xtt-offline-overlay h1{animation:none}}';
+      document.head.appendChild(style);
+      overlay=document.createElement('div');
+      overlay.id='xtt-offline-overlay';
+      overlay.setAttribute('role','alertdialog');
+      overlay.setAttribute('aria-label','Offline');
+      overlay.innerHTML=
+        '<div class="xo-mark">XTT<i>.</i></div>'+
+        '<svg class="xo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '+
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+        '<path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/>'+
+        '<path d="M5 12.9a10 10 0 0 1 3.2-2.2"/><path d="M12 9.4c2.5 0 4.9.7 7 2.1"/>'+
+        '<path d="M2.5 9a15 15 0 0 1 4.4-2.7"/><path d="M12 5.6c3.3.1 6.5 1.1 9.5 3"/>'+
+        '<circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>'+
+        '<h1>OFFLINE</h1>'+
+        '<p>Connection dropped. No bullshit either — <b>we\'ll be back the second your signal is.</b></p>'+
+        '<button type="button">RETRY</button>';
+      overlay.querySelector('button').addEventListener('click',function(){
+        var b=this;b.classList.add('filling');
+        setTimeout(function(){
+          if(navigator.onLine){hide();}
+          else{b.classList.remove('filling');}
+        },480);
+      });
+      document.body.appendChild(overlay);
+      return overlay;
+    }
+    function show(){build();requestAnimationFrame(function(){overlay.classList.add('show');});
+      console.log('%cOFFLINE. Connection dropped, shit happens.','color:#9b8cff;font-size:16px');}
+    function hide(){if(overlay)overlay.classList.remove('show');}
+    function sync(){if(navigator.onLine){hide();}else{show();}}
+    window.addEventListener('offline',show);
+    window.addEventListener('online',hide);
+    if(document.readyState==='loading'){
+      document.addEventListener('DOMContentLoaded',sync);
+    }else{sync();}
+  }catch(e){/* never let the offline screen break the actual fucking page */}
+})();
+</script>
+</body></html>

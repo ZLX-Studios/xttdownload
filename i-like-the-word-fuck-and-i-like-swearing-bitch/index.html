@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- FUCK YEAH, XTT. If you're reading the source, congrats, you nosy shit. -->
+<!-- XTTDOWNLOAD: the direct57 DOWNLOAD layer. Not under the direct name, on purpose. -->
+<!-- This code works. Don't ask how, it just fucking does. -->
+<!-- direct:stormy is default. direct:null is for boring bastards. -->
+<!-- Built at stupid o'clock. Shit happens. -->
+<html lang="en"><head><meta charset="utf-8"><title>XTTDOWNLOAD</title><script>/* fuck compatibility — this page only lives on download.xtt.one */
+(function(){var h=location.hostname;
+if(h!=='download.xtt.one'&&h!=='localhost'&&h!=='127.0.0.1'&&location.protocol!=='file:'){
+location.replace('https://download.xtt.one'+location.pathname+location.search+location.hash);}})();
+</script>
+<script>location.replace('/public/'+location.search+'#/i-like-the-word-fuck-and-i-like-swearing-bitch');</script></head>
+<body style="background:#000;color:#fff;font-family:system-ui"><p>Welcome. Please wait. Thank you.</p>
+<script id="xtt-swear-mode">
+(function(){
+var SLUG='i-like-the-word-fuck-and-i-like-swearing-bitch';
+if(location.href.indexOf(SLUG)===-1)return;
+var map=[
+[/\bWelcome\b/g,'Welcome, fucker'],[/\bwelcome\b/g,'welcome, fucker'],
+[/\bPlease\b/g,'Fucking please'],[/\bplease\b/g,'fucking please'],
+[/\bThank you\b/g,'Thanks, shithead'],[/\bthank you\b/g,'thanks, shithead'],
+[/\bThanks\b/g,'Thanks, bitch'],[/\bthanks\b/g,'thanks, bitch'],
+[/\bSorry\b/g,'Sorry, dumbass'],[/\bsorry\b/g,'sorry, dumbass'],
+[/\bHello\b/g,'Yo, bitch'],[/\bhello\b/g,'yo, bitch'],
+[/\bGoodbye\b/g,'Fuck off then'],[/\bgoodbye\b/g,'fuck off then'],
+[/\bHome\b/g,'Fucking home'],[/\bhome\b/g,'fucking home'],
+[/\bBack\b/g,'Back, bitch'],[/\bback\b/g,'back, bitch'],
+[/\bEnter\b/g,'Enter, fucker'],[/\benter\b/g,'enter, fucker'],
+[/\bClick\b/g,'Smash'],[/\bclick\b/g,'smash'],
+[/\bSearch\b/g,'Search this shit'],[/\bsearch\b/g,'search this shit'],
+[/\bPlay\b/g,'Play, bitch'],[/\bplay\b/g,'play, bitch'],
+[/\bFree\b/g,'Free as fuck'],[/\bfree\b/g,'free as fuck'],
+[/\bComing soon\b/g,'Coming fucking soon'],[/\bcoming soon\b/g,'coming fucking soon'],
+[/\bSettings\b/g,'Shit settings'],[/\bsettings\b/g,'shit settings'],
+[/\bMenu\b/g,'Fucking menu'],[/\bmenu\b/g,'fucking menu'],
+[/\bArticle\b/g,'Fucking article'],[/\barticle\b/g,'fucking article'],
+[/\bArticles\b/g,'Fucking articles'],[/\barticles\b/g,'fucking articles'],
+[/\bDocumentation\b/g,'Fucking documentation'],[/\bdocumentation\b/g,'fucking documentation'],
+[/\bGuide\b/g,'Shit guide'],[/\bguide\b/g,'shit guide'],
+[/\bLearn\b/g,'Learn, dumbass'],[/\blearn\b/g,'learn, dumbass'],
+[/\bGet started\b/g,'Get fucking started'],[/\bget started\b/g,'get fucking started'],
+[/\bSubmit\b/g,'Submit this shit'],[/\bsubmit\b/g,'submit this shit'],
+[/\bDownload\b/g,'Download, bitch'],[/\bdownload\b/g,'download, bitch'],
+[/\bShare\b/g,'Share, shithead'],[/\bshare\b/g,'share, shithead'],
+[/\bCopy\b/g,'Copy this shit'],[/\bcopy\b/g,'copy this shit'],
+[/\bError\b/g,'Fucking error'],[/\berror\b/g,'fucking error'],
+[/\bdoes not exist\b/g,'does not fucking exist'],
+[/\bnot found\b/g,'not fucking found'],
+[/\bLoading\b/g,'Loading this shit'],[/\bloading\b/g,'loading this shit'],
+[/\bOfficial\b/g,'Official as fuck'],[/\bofficial\b/g,'official as fuck']
+];
+function swear(root){
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentNode; if(!p)return NodeFilter.FILTER_REJECT;
+  var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA')return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;}});
+ var nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(function(n){var v=n.nodeValue,o=v;map.forEach(function(m){v=v.replace(m[0],m[1]);});if(v!==o)n.nodeValue=v;});
+ document.title=document.title+' — fuck yeah';
+}
+function poisonLinks(root){
+ root.querySelectorAll('a[href]').forEach(function(a){
+  var h=a.getAttribute('href'); if(!h||h.indexOf(SLUG)!==-1)return;
+  if(/^(mailto:|tel:|javascript:|#)/.test(h))return;
+  try{var u=new URL(h,location.href);
+   if(!/(^|\.)xtt\.one$/.test(u.hostname))return;
+   u.hash='/'+SLUG;
+   a.setAttribute('href',u.toString());
+  }catch(e){}
+ });
+}
+function run(){swear(document.body);poisonLinks(document.body);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){swear(n);poisonLinks(n);}});});}).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px');
+})();
+</script></body></html>
