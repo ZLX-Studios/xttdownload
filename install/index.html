@@ -128,7 +128,7 @@ body.halfbaked .halfnote{display:block}
 <div class="halfnote">⚠ half baked mode — sharp corners, no sidebar, unfinished on purpose.
 Complete the link (id + release) or toggle light mode 5× / add <code>?baked=full</code> to fix it.</div>
 <div id="app"><p class="meta">XTTDOWNLOAD</p><h1>LOADING…</h1><p class="sub">Please wait. Thank you.</p></div>
-<p class="fine">XTTDOWNLOAD · download.xtt.one · direct:venture · Free forever. No paywall nonsense.<br>
+<p class="fine">XTTDOWNLOAD · download.xtt.one · direct:play · direct:sunset · direct:venture · Free forever. No paywall nonsense.<br>
 Please check the file type before installing. Thank you.</p>
 </main>
 <div id="toast" role="status"></div>
@@ -143,13 +143,76 @@ var INSTALL_TARGETS = {
     key: 'launcher', code: '57044', title: 'XTT Launcher', provenance: 'direct:venture',
     from: 'Venture', label: 'from Venture',
     blurb: 'The launcher for XTT apps. Downloads and updates install inside it, so you only allow unknown sources once.',
+    manifest: { url: 'https://xtt.one/downloads/venture-version.json', urlField: 'updaterApkUrl', versionField: 'updaterVersionName', versionPrefix: 'v' },
     releases: {
       android: { url: 'https://xtt.one/downloads/x%40venture%23direct.apk',
                  file: 'x@venture#direct.apk', type: 'APK', size: '241 KB', action: 'DOWNLOAD LAUNCHER' }
     }
+  },
+  '57002': {
+    key: 'paper-clash', code: '57002', title: 'Paper Clash', provenance: 'direct:play',
+    from: 'XTTPLAY', label: 'from XTTPLAY',
+    blurb: 'The full Paper Clash. Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no fake-player nonsense.',
+    manifest: { url: 'https://xtt.one/downloads/paper-clash-version.json', urlField: 'apkUrl', versionField: 'versionName', versionPrefix: '' },
+    releases: {
+      android: { url: 'https://xtt.one/downloads/one.paper-clash.xtt.apk',
+                 file: 'one.paper-clash.xtt.apk', type: 'APK', size: '477 KB', action: 'DOWNLOAD PAPER CLASH' }
+    }
+  },
+  '57001': {
+    key: 'xtt-app', code: '57001', title: 'XTT App', provenance: 'direct:sunset',
+    from: 'XTT.ONE (Sunset)', label: 'from XTT.ONE (Sunset)',
+    blurb: 'The whole of xtt.one (Sunset) in your pocket / on your desktop. This one comes from XTT.ONE itself, NOT XTTPLAY.',
+    releases: {
+      android: { url: 'https://xtt.one/downloads/XTT.apk',
+                 file: 'XTT.apk', type: 'APK', size: '546 KB', action: 'DOWNLOAD XTT APP' },
+      windows: { url: 'https://xtt.one/downloads/XTT.exe',
+                 file: 'XTT.exe', type: 'EXE', size: '6.0 MB', action: 'DOWNLOAD XTT APP' }
+    }
+  },
+  '57025': {
+    key: 'paper-clash-lite', code: '57025', title: 'Paper Clash LITE', provenance: 'direct:play',
+    from: 'XTTPLAY', label: 'from XTTPLAY',
+    blurb: 'Paper Clash LITE — only the necessary resources for multiplayer, saving and updating. The full version arrives through XTT Launcher.',
+    manifest: { url: 'https://xtt.one/downloads/paper-clash-version.json', urlField: 'liteApkUrl', versionField: 'liteVersionName', versionPrefix: '' },
+    releases: {
+      android: { url: 'https://xtt.one/downloads/one.paper-clash-lite.xtt.apk',
+                 file: 'one.paper-clash-lite.xtt.apk', type: 'APK', size: '205 KB', action: 'DOWNLOAD PAPER CLASH LITE' }
+    }
+  },
+  '57055': {
+    key: 'launcher-component', code: '57055', title: 'XTT Launcher component', provenance: 'direct:venture',
+    from: 'Venture', label: 'from Venture', hideFile: true,
+    blurb: 'A component XTT Launcher needs to update itself cleanly. Most people never install this by hand — the launcher handles it.',
+    manifest: { url: 'https://xtt.one/downloads/venture-version.json', urlField: 'holderApkUrl', versionField: 'holderVersionCode', versionPrefix: 'build ' },
+    releases: {
+      android: { url: 'https://xtt.one/downloads/x%40crash%23holder.apk',
+                 file: 'launcher component package', type: 'APK', size: '169 KB', action: 'DOWNLOAD COMPONENT' }
+    }
+  },
+  '57018': {
+    /* Assumption: Resource Update Manager is the launcher update component,
+       so this delivers the same Venture package as #57044. */
+    key: 'resource-update-manager', code: '57018', title: 'Resource Update Manager', provenance: 'direct:venture',
+    from: 'Venture', label: 'from Venture',
+    blurb: 'Keeps XTT app resources and updates in order. Downloads and updates install inside XTT Launcher.',
+    manifest: { url: 'https://xtt.one/downloads/venture-version.json', urlField: 'updaterApkUrl', versionField: 'updaterVersionName', versionPrefix: 'v' },
+    releases: {
+      android: { url: 'https://xtt.one/downloads/x%40venture%23direct.apk',
+                 file: 'x@venture#direct.apk', type: 'APK', size: '241 KB', action: 'DOWNLOAD RESOURCE UPDATE MANAGER' }
+    }
   }
 };
-var INSTALL_ALIASES = { '57044': '57044', 'LAUNCHER': '57044', 'XTTLAUNCHER': '57044', 'VENTURE': '57044' };
+/* aliases are matched against the joined tokens, so [PAPER CLASH],
+   PAPER%20CLASH, paper-clash and PAPERCLASH all land in the same place */
+var INSTALL_ALIASES = {
+  '57044': '57044', 'LAUNCHER': '57044', 'XTTLAUNCHER': '57044', 'VENTURE': '57044',
+  '57002': '57002', 'PAPERCLASH': '57002',
+  '57001': '57001', 'XTTAPP': '57001', 'XTT': '57001',
+  '57025': '57025', 'PAPERCLASHLITE': '57025', 'LITE': '57025',
+  '57055': '57055', 'XTTLAUNCHERCOMPONENT': '57055', 'LAUNCHERCOMPONENT': '57055', 'CRASHHOLDER': '57055',
+  '57018': '57018', 'RESOURCEUPDATEMANAGER': '57018', 'RUM': '57018'
+};
 
 function installSafeDecode(s) {
   s = String(s || '');
@@ -173,7 +236,7 @@ function parseInstallQuery(search, hash, pathname) {
      The # makes everything after it a fragment, so glue it back on.
      Ignore unrelated hashes (e.g. the swear-mode slug). */
   var combined = rawSearch;
-  if (rawHash && /(57044|launcher|venture|release\s*=)/i.test(installSafeDecode(rawHash))) {
+  if (rawHash && /(57044|57002|57001|57025|57055|57018|launcher|venture|paper|lite|resource|xtt|release\s*=)/i.test(installSafeDecode(rawHash))) {
     combined = rawSearch + rawHash;
   }
   var raw = installSafeDecode(combined);
@@ -183,7 +246,11 @@ function parseInstallQuery(search, hash, pathname) {
   else if (/direct:stormy/i.test(raw)) out.modifier = 'direct:stormy';
 
   var rel = raw.match(/(?:release|device|platform|os)\s*=\s*([A-Za-z]+)/i);
-  if (rel) out.release = rel[1].toLowerCase();
+  if (rel) {
+    out.release = rel[1].toLowerCase();
+    if (out.release === 'win' || out.release === 'exe' || out.release === 'pc') out.release = 'windows';
+    if (out.release === 'apk') out.release = 'android';
+  }
 
   var idVal = '';
   var idm = raw.match(/(?:^|[?&])id\s*=\s*([^&]*)/i);
@@ -195,10 +262,20 @@ function parseInstallQuery(search, hash, pathname) {
 
   /* normalize: #57044% [LAUNCHER] -> tokens 57044, LAUNCHER */
   var tokens = idVal.toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  /* the numeric id is authoritative when present; names are the fallback */
   for (var t = 0; t < tokens.length; t++) {
-    if (INSTALL_ALIASES[tokens[t]]) { out.code = INSTALL_ALIASES[tokens[t]]; break; }
+    if (INSTALL_TARGETS[tokens[t]]) { out.code = tokens[t]; break; }
   }
-  if (!out.code && /57044/.test(idVal)) out.code = '57044';
+  if (!out.code && INSTALL_ALIASES[tokens.join('')]) out.code = INSTALL_ALIASES[tokens.join('')];
+  if (!out.code) {
+    for (var u = 0; u < tokens.length; u++) {
+      if (INSTALL_ALIASES[tokens[u]]) { out.code = INSTALL_ALIASES[tokens[u]]; break; }
+    }
+  }
+  if (!out.code) {
+    var codeMatch = idVal.match(/57044|57002|57001|57025|57055|57018/);
+    if (codeMatch) out.code = codeMatch[0];
+  }
   if (out.code && INSTALL_TARGETS[out.code]) {
     out.target = INSTALL_TARGETS[out.code];
     out.known = true;
@@ -252,12 +329,12 @@ function parseInstallQuery(search, hash, pathname) {
   var app=document.getElementById('app');
   function esc(s){return String(s).replace(/[<>&"']/g,'');}
   if(q.incomplete)document.body.classList.add('halfbaked');
-  function metaLine(extra){return '<p class="meta">direct:venture (from Venture)'+(extra?' · '+extra:'')+'</p>';}
+  function metaLine(extra,target){var prov=target?target.provenance+' ('+target.label+')':'install';return '<p class="meta">'+prov+(extra?' · '+extra:'')+'</p>';}
   function noTarget(why){
     document.title='NO TARGET — XTTDOWNLOAD';
     app.innerHTML=metaLine('error')+'<h1>NO TARGET.</h1>'+
     '<p class="sub">'+why+' Things happen. The link is wrong, or somebody typed it at stupid o\'clock.</p>'+
-    '<p class="sub">The launcher one looks like this:<br><code>download.xtt.one/install/?id=#57044% [LAUNCHER]/release=android</code></p>'+
+    '<p class="sub">They look like this:<br><code>download.xtt.one/install/?id=#57044% [LAUNCHER]/release=android</code><br>Ids: #57044 launcher · #57002 Paper Clash · #57025 Paper Clash LITE · #57001 XTT App · #57018 Resource Update Manager</p>'+
     '<div class="row"><a class="btn" href="/install/?id=#57044%20[LAUNCHER]/release=android"><span>INSTALL XTT LAUNCHER</span></a>'+
     '<a class="btn small" href="/public/"><span>BACK TO DOWNLOADS</span></a></div>';
   }
@@ -266,31 +343,33 @@ function parseInstallQuery(search, hash, pathname) {
   var target=q.target;
   var release=q.release||'android';
   var dev=target.releases[release];
-  if(!dev)return noTarget('No '+esc(release)+' release of '+esc(target.title)+'. Android only, for now.');
+  if(!dev)return noTarget('No '+esc(release)+' release of '+esc(target.title)+'. Available: '+Object.keys(target.releases).join(', ')+'.');
   document.title='Install '+target.title+' — XTTDOWNLOAD';
   var pills='<span class="pill prov">'+target.provenance+'</span><span class="pill">'+target.label+'</span>'+
     '<span class="pill">#'+target.code+'</span><span class="pill">'+esc(release)+'</span>'+
     '<span class="pill">'+esc(dev.type)+'</span><span class="pill" id="verPill">latest</span>'+
     '<span class="pill">'+esc(dev.size)+'</span>';
-  app.innerHTML=metaLine('install #'+target.code)+'<h1>INSTALL<br><span class="shine">'+esc(target.title).toUpperCase()+'.</span></h1>'+
+  app.innerHTML=metaLine('install #'+target.code,target)+'<h1>INSTALL<br><span class="shine">'+esc(target.title).toUpperCase()+'.</span></h1>'+
   '<p class="sub">'+esc(target.blurb)+'</p><div class="card">'+pills+
   '<div class="row"><a class="btn" id="dl" href="'+dev.url+'"><span>'+esc(dev.action)+'</span></a>'+
   '<a class="btn small" href="/public/"><span>ALL DOWNLOADS</span></a></div>'+
   '<p id="count"></p>'+
-  '<p class="fine">File: <code>'+esc(dev.file)+'</code><br>Source: <code id="srcUrl">'+esc(dev.url)+'</code><br>'+
-  'Please allow installs from your browser if Android asks. Thank you.</p></div>';
+  '<p class="fine">File: <code>'+esc(dev.file)+'</code>'+(target.hideFile?'':'<br>Source: <code id="srcUrl">'+esc(dev.url)+'</code>')+'<br>'+
+  (release==='windows'?'Please check the file type before installing. Thank you.':'Please allow installs from your browser if Android asks. Thank you.')+'</p></div>';
   var btn=document.getElementById('dl'),count=document.getElementById('count');
   var downloadUrl=dev.url;
   btn.addEventListener('click',function(){btn.classList.add('fill');});
-  /* freshest launcher build from the venture manifest; hardcoded URL is the fallback */
-  try{
-    fetch('https://xtt.one/downloads/venture-version.json',{cache:'no-store'})
+  /* freshest build from the target manifest; hardcoded URL is the fallback */
+  if(target.manifest)try{
+    fetch(target.manifest.url,{cache:'no-store'})
       .then(function(r){return r.ok?r.json():null;})
       .then(function(m){
         if(!m)return;
-        if(m.updaterApkUrl){downloadUrl=m.updaterApkUrl;btn.href=downloadUrl;
-          document.getElementById('srcUrl').textContent=downloadUrl;}
-        if(m.updaterVersionName)document.getElementById('verPill').textContent='v'+m.updaterVersionName;
+        var fresh=m[target.manifest.urlField];
+        if(fresh){downloadUrl=fresh;btn.href=downloadUrl;
+          var src=document.getElementById('srcUrl');if(src)src.textContent=downloadUrl;}
+        var ver=m[target.manifest.versionField];
+        if(ver!==undefined&&ver!==null)document.getElementById('verPill').textContent=target.manifest.versionPrefix+ver;
       }).catch(function(){/* fallback stands */});
   }catch(e){}
   /* auto countdown, cancellable — the button works immediately either way */
