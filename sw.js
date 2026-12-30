@@ -3,8 +3,8 @@
 /* Bump the version when you want every cache yeeted. */
 'use strict';
 
-var CACHE = 'xttdownload-v2';
-var PRECACHE = ['/', '/offline.html', '/public/', '/public/direct:play/', '/public/direct:sunset/', '/public/direct:docs/'];
+var CACHE = 'xttdownload-v3';
+var PRECACHE = ['/', '/offline.html', '/public/', '/public/direct:play/', '/public/direct:sunset/', '/public/direct:docs/', '/install/'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
