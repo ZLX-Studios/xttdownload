@@ -206,11 +206,13 @@ var INSTALL_TARGETS = {
   '57045': {
     key: 'windows-launcher', code: '57045', title: 'Windows Launcher', provenance: 'direct:venture',
     from: 'Venture', label: 'from Venture', defaultRelease: 'windows',
-    blurb: 'XTT Launcher for Windows. Downloads and updates for XTT apps, on your desktop.',
-    manifest: { url: 'https://xtt.one/downloads/venture-version.json', urlField: 'windowsExeUrl', versionField: 'windowsVersion', versionPrefix: 'v' },
+    blurb: 'XTT Launcher for Windows. Downloads and updates for XTT apps, on your desktop. Pick 64-bit for most PCs — if Windows said \u201cThis app can\u2019t run on your PC\u201d, grab the 32-bit one.',
+    manifest: { url: 'https://xtt.one/downloads/venture-version.json', urlField: 'windowsExeUrl', url32Field: 'windowsExe32Url', versionField: 'windowsVersion', versionPrefix: 'v' },
     releases: {
       windows: { url: 'https://xtt.one/downloads/x%40venture%23direct.exe',
-                 file: 'x@venture#direct.exe', type: 'EXE', size: '6.0 MB', action: 'DOWNLOAD WINDOWS LAUNCHER' }
+                 file: 'x@venture#direct.exe', type: 'EXE', size: '6.0 MB', arch: '64-bit', action: 'DOWNLOAD 64-BIT' },
+      windows32: { url: 'https://xtt.one/downloads/x%40venture%23direct-32.exe',
+                 file: 'x@venture#direct-32.exe', type: 'EXE', size: '5.7 MB', arch: '32-bit', action: 'DOWNLOAD 32-BIT' }
     }
   },
   '57062': {
@@ -268,10 +270,12 @@ function parseInstallQuery(search, hash, pathname) {
   if (/direct:null/i.test(raw)) out.modifier = 'direct:null';
   else if (/direct:stormy/i.test(raw)) out.modifier = 'direct:stormy';
 
-  var rel = raw.match(/(?:release|device|platform|os)\s*=\s*([A-Za-z]+)/i);
+  var rel = raw.match(/(?:release|device|platform|os)\s*=\s*([A-Za-z0-9]+)/i);
   if (rel) {
     out.release = rel[1].toLowerCase();
-    if (out.release === 'win' || out.release === 'exe' || out.release === 'pc') out.release = 'windows';
+    if (out.release === 'win32' || out.release === 'x86' || out.release === '32bit' || out.release === '32') out.release = 'windows32';
+    else if (out.release === 'win64' || out.release === 'x64' || out.release === '64bit' || out.release === '64') out.release = 'windows';
+    else if (out.release === 'win' || out.release === 'exe' || out.release === 'pc') out.release = 'windows';
     if (out.release === 'apk') out.release = 'android';
     if (out.release === 'browser' || out.release === 'online') out.release = 'web';
   }
@@ -366,20 +370,28 @@ function parseInstallQuery(search, hash, pathname) {
   if(!q.known)return noTarget('Unknown install id: <code>'+esc(q.idRaw)+'</code>.');
   var target=q.target;
   var release=q.release||target.defaultRelease||'android';
+  /* Windows Launcher: guess the PC's bitness so the auto-download is the
+     one that actually runs. Win64/WOW64 in the UA = 64-bit Windows;
+     plain Win32 with neither = 32-bit Windows. Explicit release= wins. */
+  if(target.code==='57045'&&release==='windows'&&!/(?:release|device|platform|os)\s*=\s*(win64|x64|64)/i.test(location.search+location.hash)){
+    var ua=navigator.userAgent||'';
+    if(!/Win64|WOW64|x64/i.test(ua))release='windows32';
+  }
   var dev=target.releases[release];
   if(!dev)return noTarget('No '+esc(release)+' release of '+esc(target.title)+'. Available: '+Object.keys(target.releases).join(', ')+'.');
   document.title=(target.verb==='OPEN'?'Open ':'Install ')+target.title+' — XTTDOWNLOAD';
   var pills='<span class="pill prov">'+target.provenance+'</span><span class="pill">'+target.label+'</span>'+
-    '<span class="pill">#'+target.code+'</span><span class="pill">'+esc(release)+'</span>'+
+    '<span class="pill">#'+target.code+'</span><span class="pill">'+esc(dev.arch||release)+'</span>'+
     '<span class="pill">'+esc(dev.type)+'</span><span class="pill" id="verPill">latest</span>'+
     '<span class="pill">'+esc(dev.size)+'</span>';
   app.innerHTML=metaLine('install #'+target.code,target)+'<h1>'+(target.verb||'INSTALL')+'<br><span class="shine">'+esc(target.title).toUpperCase()+'.</span></h1>'+
   '<p class="sub">'+esc(target.blurb)+'</p><div class="card">'+pills+
   '<div class="row"><a class="btn" id="dl" href="'+dev.url+'"><span>'+esc(dev.action)+'</span></a>'+
+  (target.code==='57045'?'<a class="btn small" id="dlAlt" href="'+target.releases[release==='windows32'?'windows':'windows32'].url+'"><span>'+esc(target.releases[release==='windows32'?'windows':'windows32'].action)+'</span></a>':'')+
   '<a class="btn small" href="/public/"><span>ALL DOWNLOADS</span></a></div>'+
   '<p id="count"></p>'+
   '<p class="fine">File: <code>'+esc(dev.file)+'</code>'+(target.hideFile?'':'<br>Source: <code id="srcUrl">'+esc(dev.url)+'</code>')+'<br>'+
-  (dev.open?'Opens search.xtt.one in your browser. Nothing downloads. Thank you.':release==='windows'?'Please check the file type before installing. Thank you.':'Please allow installs from your browser if Android asks. Thank you.')+'</p></div>';
+  (dev.open?'Opens search.xtt.one in your browser. Nothing downloads. Thank you.':release.indexOf('windows')===0?'Please check the file type before installing. Thank you.':'Please allow installs from your browser if Android asks. Thank you.')+'</p></div>';
   var btn=document.getElementById('dl'),count=document.getElementById('count');
   var downloadUrl=dev.url;
   btn.addEventListener('click',function(){btn.classList.add('fill');});
@@ -389,9 +401,13 @@ function parseInstallQuery(search, hash, pathname) {
       .then(function(r){return r.ok?r.json():null;})
       .then(function(m){
         if(!m)return;
-        var fresh=m[target.manifest.urlField];
+        var field=(release==='windows32'&&target.manifest.url32Field)?target.manifest.url32Field:target.manifest.urlField;
+        var fresh=m[field];
         if(fresh){downloadUrl=fresh;btn.href=downloadUrl;
           var src=document.getElementById('srcUrl');if(src)src.textContent=downloadUrl;}
+        var altBtn=document.getElementById('dlAlt');
+        if(altBtn){var altFresh=m[release==='windows32'?target.manifest.urlField:target.manifest.url32Field];
+          if(altFresh)altBtn.href=altFresh;}
         var ver=m[target.manifest.versionField];
         if(ver!==undefined&&ver!==null)document.getElementById('verPill').textContent=target.manifest.versionPrefix+ver;
       }).catch(function(){/* fallback stands */});
