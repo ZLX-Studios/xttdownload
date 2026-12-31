@@ -1,8 +1,5 @@
 <!DOCTYPE html>
 <!-- XTT. If you're reading the source, congrats, you curious soul. -->
-<!-- XTTDOWNLOAD: the direct57 DOWNLOAD layer. Not under the direct name, on purpose. -->
-<!-- direct:play = games from XTTPLAY. direct:sunset = XTT.ONE (Sunset). direct:docs = XTTDOCS PDFs. -->
-<!-- direct:stormy is default. direct:null is for minimalists. -->
 <!-- Built late at night. Things happen. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -51,6 +48,11 @@ h1 .shine{background:linear-gradient(100deg,#fff 30%,#bbb 50%,#fff 70%);backgrou
 .sub{color:#d9d9d9;font-size:17px;line-height:1.55;max-width:640px}
 .card{background:#0d0d0d;border:1px solid #ffffff2e;border-radius:18px;padding:22px;margin:18px 0}
 .card h2{margin:.1em 0 .3em;font-size:27px}
+.hero{padding:34px 30px;border-width:2px}
+.hero h2{font-size:clamp(36px,7vw,56px);letter-spacing:-.02em;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid .card{margin:0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding:26px 22px}}
 .meta{color:#aaa;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .btn{display:inline-block;position:relative;overflow:hidden;background:#191919;color:#fff;border:2px solid #fff;border-radius:999px;
 padding:15px 32px;font-size:17px;font-weight:900;letter-spacing:.05em;text-decoration:none;cursor:pointer;transition:transform .15s}
@@ -112,7 +114,7 @@ body.halfbaked .halfnote{display:block}
 <div id="scrim"></div>
 <aside id="side" aria-label="Sidebar">
 <div class="shead"><img src="data:image/png;base64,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" alt="XTT"><button id="sideClose" aria-label="Close">✕</button></div>
-<div class="drop open"><button>DOWNLOADS <span>▾</span></button><div class="panel"><a href="/public/direct:play/?name=paper-clash/x2.0/device=android">Paper Clash<small>direct:play · from XTTPLAY</small></a><a href="/public/direct:play/?name=scheduled-scrolling/latest/device=web">Scheduled Scrolling<small>direct:play · from XTTPLAY</small></a><a href="/public/direct:sunset/?name=xtt-app/v1/device=android">XTT App<small>direct:sunset · from XTT.ONE (Sunset)</small></a><a href="/public/direct:docs/?name=xtt-docs-handbook/latest/device=pdf">XTT Docs Handbook<small>direct:docs · from XTTDOCS</small></a><a href="/install/?id=#57044%20[LAUNCHER]/release=android">XTT Launcher<small>direct:venture · install #57044</small></a><a href="/install/?id=#57045%20[WINDOWS%20LAUNCHER]/release=windows">Windows Launcher<small>direct:venture · install #57045</small></a><a href="/install/?id=#57062%20[XTTSEARCH]/release=web">XTT Search<small>direct:search · install #57062</small></a><a href="/public/">All downloads<small>the catalog</small></a></div></div>
+<div class="drop open"><button>DOWNLOADS <span>▾</span></button><div class="panel"><a href="/public/#launcher">XTT Launcher<small>Android · Windows</small></a><a href="/public/#paper-clash">Paper Clash<small>Android · Web</small></a><a href="/public/#paper-clash-lite">Paper Clash LITE<small>Android</small></a><a href="/public/#xtt-app">XTT App<small>Android · Windows</small></a><a href="https://search.xtt.one/">XTT Search<small>Web</small></a><a href="/public/">All downloads<small>the catalog</small></a></div></div>
 <div class="drop"><button>XTT LINKS <span>▾</span></button><div class="panel">
 <a href="https://xtt.one/">XTT.ONE<small>Sunset — the website</small></a>
 <a href="https://xtt.one/play/">XTTPLAY<small>games, free forever</small></a>
@@ -123,105 +125,58 @@ body.halfbaked .halfnote{display:block}
 </div></div>
 <div class="switchrow"><span>Light mode<small>toggle it 5 times fast. dare you.</small></span>
 <button class="btn small" id="sideTheme"><span>◐</span></button></div>
-<p class="fine">direct:play · direct:sunset · direct:docs · direct:venture · direct:search<br>Provenance, not forwarding.</p>
+<p class="fine">XTTDOWNLOAD · free forever.</p>
 </aside>
 <main>
 <div class="halfnote">⚠ half baked mode — sharp corners, no sidebar, unfinished on purpose.
 Complete the link (name + device) or toggle light mode 5× / add <code>?baked=full</code> to fix it.</div>
 
-<p class="meta">The direct57 download layer</p>
+<p class="meta">XTTDOWNLOAD</p>
 <h1><span class="shine">DOWNLOAD</span><br>THE GOOD STUFF.</h1>
-<p class="sub">Welcome to XTTDOWNLOAD. The <code>direct:</code> tag tells the downloader where each
-download comes from — it is <b>not</b> all one place:</p>
-<p class="sub"><span class="pill prov">direct:play</span> games, from <b>XTTPLAY</b><br>
-<span class="pill prov">direct:sunset</span> from <b>XTT.ONE</b> (Sunset, the name of the XTT website)<br>
-<span class="pill prov">direct:docs</span> from <b>XTTDOCS</b> (PDFs)<br>
-<span class="pill prov">direct:venture</span> <b>XTT Launcher</b>, from <b>Venture</b><br>
-<span class="pill prov">direct:search</span> from <b>XTTSEARCH</b></p>
-<div id="catalog"></div>
-<div class="card"><p class="meta">install ids</p><h2>Literal install slugs</h2><p class="sub">Yes, exactly like that — hash, percent, brackets and all. They work anyway. Brackets and spaces are optional; encoded forms work too.</p>
-<p class="sub"><span class="pill prov">direct:venture</span> <b>#57044 XTT Launcher</b><br><code>download.xtt.one/install/?id=#57044% [LAUNCHER]/release=android</code></p><div class="row"><a class="btn small" href="/install/?id=#57044%20[LAUNCHER]/release=android"><span>INSTALL</span></a></div>
-<p class="sub"><span class="pill prov">direct:venture</span> <b>#57045 Windows Launcher</b><br><code>download.xtt.one/install/?id=#57045% [WINDOWS LAUNCHER]/release=windows</code></p><div class="row"><a class="btn small" href="/install/?id=#57045%20[WINDOWS%20LAUNCHER]/release=windows"><span>64-BIT</span></a> <a class="btn small" href="/install/?id=#57045%20[WINDOWS%20LAUNCHER]/release=windows32"><span>32-BIT</span></a></div>
-<p class="sub"><span class="pill prov">direct:search</span> <b>#57062 XTT Search</b><br><code>download.xtt.one/install/?id=#57062% [XTTSEARCH]/release=web</code></p><div class="row"><a class="btn small" href="/install/?id=#57062%20[XTTSEARCH]/release=web"><span>OPEN</span></a></div>
-<p class="sub"><span class="pill prov">direct:play</span> <b>#57002 Paper Clash</b><br><code>download.xtt.one/install/?id=#57002% [PAPER CLASH]/release=android</code></p><div class="row"><a class="btn small" href="/install/?id=#57002%20[PAPER%20CLASH]/release=android"><span>INSTALL</span></a></div>
-<p class="sub"><span class="pill prov">direct:play</span> <b>#57025 Paper Clash LITE</b><br><code>download.xtt.one/install/?id=#57025% [PAPER CLASH LITE]/release=android</code></p><div class="row"><a class="btn small" href="/install/?id=#57025%20[PAPER%20CLASH%20LITE]/release=android"><span>INSTALL</span></a></div>
-<p class="sub"><span class="pill prov">direct:sunset</span> <b>#57001 XTT App</b><br><code>download.xtt.one/install/?id=#57001% [XTT APP]/release=android</code></p><div class="row"><a class="btn small" href="/install/?id=#57001%20[XTT%20APP]/release=android"><span>INSTALL</span></a> <a class="btn small" href="/install/?id=#57001%20[XTT%20APP]/release=windows"><span>WINDOWS</span></a></div>
-<p class="sub"><span class="pill prov">direct:venture</span> <b>#57018 Resource Update Manager</b><br><code>download.xtt.one/install/?id=#57018% [RESOURCE UPDATE MANAGER]/release=android</code></p><div class="row"><a class="btn small" href="/install/?id=#57018%20[RESOURCE%20UPDATE%20MANAGER]/release=android"><span>INSTALL</span></a></div>
-<p class="sub"><span class="pill prov">direct:venture</span> <b>#57055 XTT Launcher component</b><br><code>download.xtt.one/install/?id=#57055% [XTT LAUNCHER COMPONENT]/release=android</code></p><div class="row"><a class="btn small" href="/install/?id=#57055%20[XTT%20LAUNCHER%20COMPONENT]/release=android"><span>INSTALL</span></a></div>
-</div>
-<div class="card"><h2>How the links work</h2>
-<p class="sub"><code>download.xtt.one/public/direct:play/?name=paper-clash/x2.0/device=android/instant.dl</code></p>
-<p class="sub">Route = provenance. Then name, version, device — <code>instant.dl</code> starts it itself.
-Leave out the name or device and you get the half baked page. Sharp corners. No sidebar. Your fault.
-<code>direct:stormy</code> is the default Docs-matching theme, <code>direct:null</code> plain white.</p></div>
+<p class="sub">Everything XTT, in one place. Start with the launcher — it keeps the rest downloaded and up to date.</p>
 
-<p class="fine">XTTDOWNLOAD · download.xtt.one · direct:play · direct:sunset · direct:docs · direct:venture · direct:search · Free forever. No paywall nonsense.<br>
+<div class="card hero" id="launcher"><p class="meta">Start here</p><h2>XTT Launcher</h2>
+<p class="sub">The home for XTT apps. Downloads and updates happen inside it, so you only allow installs once. Android and Windows.</p>
+<div class="row"><a class="btn" href="https://xtt.one/downloads/x%40venture%23direct.apk"><span>ANDROID</span></a>
+<a class="btn" href="https://xtt.one/downloads/x%40venture%23direct.exe"><span>WINDOWS 64-BIT</span></a>
+<a class="btn small" href="https://xtt.one/downloads/x%40venture%23direct-32.exe"><span>WINDOWS 32-BIT</span></a></div>
+<p class="fine">Not sure which Windows? 64-bit for most PCs. If Windows says an app can't run on your PC, grab the 32-bit one.</p></div>
+
+<div class="grid">
+<div class="card" id="paper-clash"><p class="meta">Game · Android · Web</p><h2>Paper Clash</h2>
+<p class="sub">Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no fake-player nonsense. The full version arrives through XTT Launcher.</p>
+<div class="row"><a class="btn small" href="#launcher"><span>GET THE LAUNCHER</span></a>
+<a class="btn small" href="https://xtt.one/games/paper-clash/"><span>PLAY IN BROWSER</span></a></div></div>
+
+<div class="card" id="paper-clash-lite"><p class="meta">Game · Android · 205 KB</p><h2>Paper Clash LITE</h2>
+<p class="sub">The light one, straight from the website. Multiplayer, saving and updating included — the full version upgrades through the launcher.</p>
+<div class="row"><a class="btn small" href="https://xtt.one/downloads/one.paper-clash-lite.xtt.apk"><span>DOWNLOAD APK</span></a>
+<a class="btn small" href="https://xtt.one/games/paper-clash/"><span>PLAY IN BROWSER</span></a></div></div>
+
+<div class="card" id="xtt-app"><p class="meta">App · Android · Windows</p><h2>XTT App</h2>
+<p class="sub">The whole of xtt.one in your pocket, or on your desktop.</p>
+<div class="row"><a class="btn small" href="https://xtt.one/downloads/XTT.apk"><span>ANDROID</span></a>
+<a class="btn small" href="https://xtt.one/downloads/XTT.exe"><span>WINDOWS</span></a></div></div>
+
+<div class="card" id="xtt-search"><p class="meta">Web · No install</p><h2>XTT Search</h2>
+<p class="sub">Search and a very stylish new tab page. No sponsored nonsense.</p>
+<div class="row"><a class="btn small" href="https://search.xtt.one/"><span>OPEN XTT SEARCH</span></a></div></div>
+</div>
+
+<p class="fine">XTTDOWNLOAD · download.xtt.one · Free forever. No paywall nonsense.<br>
 Please check the file type before installing. Thank you.</p>
 </main>
 <div id="toast" role="status"></div>
 <script>
-/* ===== PROVENANCE — direct: tells the downloader where the download comes from, friend =====
-   direct:play   = games, from XTTPLAY
-   direct:sunset = from XTT.ONE (Sunset is the name of the XTT website)
-   direct:docs   = from XTTDOCS (PDFs) */
-var PROVENANCE = {
-  'direct:play':   { from: 'XTTPLAY',           label: 'from XTTPLAY' },
-  'direct:sunset': { from: 'XTT.ONE (Sunset)',  label: 'from XTT.ONE (Sunset)' },
-  'direct:docs':   { from: 'XTTDOCS',           label: 'from XTTDOCS' }
-};
-/* ===== THE MANIFEST — add downloads here. Keep in sync across catalog + 3 route pages. ===== */
-var MANIFEST = {
-  'paper-clash': {
-    title: 'Paper Clash LITE', provenance: 'direct:play',
-    blurb: 'Claim territory, cut off rivals, do not cross your own tail. Real multiplayer, no Voodoo nonsense.',
-    versions: {
-      'x2.0': { label: 'x2.0', devices: {
-        android: { url: 'https://xtt.one/downloads/one.paper-clash-lite.xtt.apk', type: 'APK', size: '205 KB', action: 'DOWNLOAD APK' },
-        web:     { url: 'https://xtt.one/games/paper-clash/', type: 'Web game', size: 'no install', action: 'PLAY IN BROWSER' },
-        windows: { soon: true, type: 'EXE', action: 'COMING SOON' }
-      }},
-      'x1beta-dev': { label: 'x1 Beta (dev archive)', devices: {
-        web: { url: 'https://xtt.one/play/paper-clash/version/x1beta-dev/', type: 'Web game', size: 'archived build', action: 'PLAY ARCHIVE' }
-      }}
-    }
-  },
-  'scheduled-scrolling': {
-    title: 'Scheduled Scrolling', provenance: 'direct:play',
-    blurb: 'The original. Tap the cozy, dodge the alarms, respect the schedule.',
-    versions: { 'latest': { label: 'Latest', devices: {
-      web: { url: 'https://xtt.one/games/scheduled-scrolling/', type: 'Web game', size: 'no install', action: 'PLAY IN BROWSER' }
-    }}}
-  },
-  'xtt-app': {
-    title: 'XTT App', provenance: 'direct:sunset',
-    blurb: 'The whole of xtt.one (Sunset) in your pocket / on your desktop. For development purposes. This one comes from XTT.ONE itself, NOT XTTPLAY.',
-    versions: { 'v1': { label: 'v1', devices: {
-      android: { url: 'https://xtt.one/downloads/XTT.apk', type: 'APK', size: '504 KB', action: 'DOWNLOAD APK' },
-      windows: { url: 'https://xtt.one/downloads/XTT.exe', type: 'EXE', size: '6.0 MB', action: 'DOWNLOAD EXE' }
-    }}}
-  },
-  'xtt-docs-handbook': {
-    title: 'XTT Docs Handbook', provenance: 'direct:docs',
-    blurb: 'The XTTDOCS handbook as a PDF. Read the manual, offline.',
-    versions: { 'latest': { label: 'Latest', devices: {
-      pdf: { soon: true, type: 'PDF', action: 'COMING SOON' }
-    }}}
-  }
-};
-function routeFor(entry){ return '/public/'+entry.provenance+'/'; }
 
-/* ===== URL PARSER — ?name=paper-clash/x2.0/device=android/instant.dl =====
-   Provenance comes from the route: /public/direct:play|sunset|docs/
-   Theme modifiers anywhere: direct:stormy (default, Docs-matching) / direct:null (plain white) */
+/* ===== URL PARSER — theme modifiers + half-baked detection ===== */
 function parseDownloadQuery(search, hash, pathname) {
   var raw = '';
   try { raw = decodeURIComponent(String(search || '').replace(/^\?/, '')); } catch (e) { raw = String(search || '').replace(/^\?/, ''); }
-  var out = { name: null, version: null, device: null, instant: false, modifier: 'direct:stormy', provenance: null, baked: null };
+  var out = { name: null, version: null, device: null, instant: false, modifier: 'direct:stormy', baked: null };
   var hay = raw + ' ' + String(hash || '');
   if (/direct:null/.test(hay)) out.modifier = 'direct:null';
   else if (/direct:stormy/.test(hay)) out.modifier = 'direct:stormy';
-  var pm = String(pathname || '').match(/direct:(play|sunset|docs)/i);
-  if (pm) out.provenance = 'direct:' + pm[1].toLowerCase();
   if (/(^|[\/?&])instant(\.dl)?(=1|=true)?($|[\/?&])/.test('/' + raw)) out.instant = true;
   var params = {};
   raw.split('&').forEach(function (pair) {
@@ -290,27 +245,6 @@ function parseDownloadQuery(search, hash, pathname) {
   if(sideTheme)sideTheme.addEventListener('click',toggleTheme);
 })();
 
-(function(){
-  var host=document.getElementById('catalog'),html='';
-  Object.keys(MANIFEST).forEach(function(name){
-    var g=MANIFEST[name],prov=PROVENANCE[g.provenance];
-    html+='<div class="card"><p class="meta">'+name+'</p><h2>'+g.title+'</h2>'+
-      '<p><span class="pill prov">'+g.provenance+'</span><span class="pill">'+prov.label+'</span></p>'+
-      '<p class="sub">'+g.blurb+'</p>';
-    Object.keys(g.versions).forEach(function(v){
-      var ver=g.versions[v];
-      html+='<div class="row"><span class="pill">'+ver.label+'</span>';
-      Object.keys(ver.devices).forEach(function(d){
-        var dev=ver.devices[d];
-        if(dev.soon){html+='<span class="pill">'+d+' · coming soon</span>';return;}
-        html+='<a class="btn small" href="'+routeFor(g)+'?name='+name+'/'+v+'/device='+d+'"><span>'+d.toUpperCase()+' · '+dev.type+'</span></a>';
-      });
-      html+='</div>';
-    });
-    html+='</div>';
-  });
-  host.innerHTML=html;
-})();
 
 /* compatibility is optional */</script>
 <script id="xtt-swear-mode">
@@ -479,7 +413,7 @@ console.log('%cFUCK YEAH. Swear mode on, bitch.','color:#9b8cff;font-size:16px')
     'S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
   function addButton(){
     if(document.getElementById('xtt-launcher-btn'))return;
-    var host=document.getElementById('app')||document.getElementById('catalog');
+    var host=document.getElementById('launcher');
     if(!host)return;
     var wrap=document.createElement('div');
     wrap.className='row';wrap.style.marginTop='18px';
