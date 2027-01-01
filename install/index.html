@@ -204,11 +204,13 @@ var INSTALL_TARGETS = {
   },
   '57062': {
     key: 'xttsearch', code: '57062', title: 'XTT Search', defaultRelease: 'web', verb: 'OPEN',
-    blurb: 'XTT Search and the stylish new tab page. No sponsored nonsense. This one opens in your browser — nothing to install.',
+    blurb: 'XTT Search and the stylish new tab page, as an app. No sponsored nonsense.',
     releases: {
       web:     { url: 'https://search.xtt.one/', file: 'search.xtt.one', type: 'Web', size: 'no install', action: 'OPEN XTT SEARCH', open: true },
-      android: { url: 'https://search.xtt.one/', file: 'search.xtt.one', type: 'Web', size: 'no install', action: 'OPEN XTT SEARCH', open: true },
-      windows: { url: 'https://search.xtt.one/', file: 'search.xtt.one', type: 'Web', size: 'no install', action: 'OPEN XTT SEARCH', open: true }
+      android: { url: 'https://xtt.one/downloads/XTT-Search.apk', file: 'XTT-Search.apk', type: 'APK', size: '45 KB', action: 'DOWNLOAD APK' },
+      windows: { url: 'https://xtt.one/downloads/XTT-Search.exe', file: 'XTT-Search.exe', type: 'EXE', size: '1.6 MB', action: 'DOWNLOAD EXE' },
+      linux:   { url: 'https://xtt.one/downloads/xtt-search_1.0_amd64.deb', file: 'xtt-search_1.0_amd64.deb', type: 'DEB', size: '18 KB', action: 'DOWNLOAD DEB' },
+      ios:     { url: 'https://xtt.one/downloads/XTT-Search-iOS-project.zip', file: 'XTT-Search-iOS-project.zip', type: 'ZIP', size: '10 KB', action: 'DOWNLOAD iOS PROJECT' }
     }
   },
 };
@@ -262,6 +264,8 @@ function parseInstallQuery(search, hash, pathname) {
     else if (out.release === 'win64' || out.release === 'x64' || out.release === '64bit' || out.release === '64') out.release = 'windows';
     else if (out.release === 'win' || out.release === 'exe' || out.release === 'pc') out.release = 'windows';
     if (out.release === 'apk') out.release = 'android';
+    if (out.release === 'deb') out.release = 'linux';
+    if (out.release === 'ipa' || out.release === 'iphone' || out.release === 'ipad') out.release = 'ios';
     if (out.release === 'browser' || out.release === 'online') out.release = 'web';
   }
 
